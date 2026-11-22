@@ -235,8 +235,15 @@
 }
 
 @media (min-width: 768px) and (max-width: 900px) {
+  .service-hero h1 {
+    font-size: clamp(54px, 7vw, 64px);
+  }
+
   .service-hero-inner > p {
-    top: 186px;
+    top: 280px;
+    right: auto;
+    left: 0;
+    width: min(340px, 45%);
   }
 }
 
