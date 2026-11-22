@@ -69,7 +69,7 @@ export function CaseModalVideoBlock({
     const v = videoRef.current;
     if (v) {
       v.pause();
-      v.currentTime = 0;
+      if (v.currentTime > 0) v.currentTime = 0;
     }
   }, []);
 

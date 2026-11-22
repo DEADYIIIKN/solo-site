@@ -26,12 +26,13 @@ export function TrsMotorsForm() {
   const mobile = layout === "360" || layout === "480";
   return (
     <section aria-labelledby="case-form-title" className="case-article-form" id="case-form">
-      <h2 id="case-form-title"><b>готовы к </b><i>своему</i>{" "}<b>кейсу?</b></h2>
+      <h2 id="case-form-title"><b>обсудим </b><i>ваш</i>{" "}<b>ролик</b></h2>
       <div className="case-article-form-fields">
         <LeadFormFields
           contactLayout={mobile ? "pill" : "radio"}
           density={mobile ? "below1024" : "1440"}
           embedInCard
+          messagePlaceholder="Что нужно снять и где выйдет ролик? Если есть дата запуска, укажите её."
           source="case-trs-motors"
         />
       </div>

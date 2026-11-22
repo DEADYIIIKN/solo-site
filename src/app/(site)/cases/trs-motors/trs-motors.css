@@ -55,6 +55,7 @@
     url("/assets/figma/lead-form-1440/arc-base.svg") center / contain no-repeat;
 }
 .case-article-form h2 { margin: 0; max-width: 450px; font-size: 50px; line-height: .9; }
+.case-article-form h2 b:last-child { display: block; }
 .case-article-form-fields { align-self: center; }
 @media (max-width: 950px) {
   .case-article-summary { grid-template-columns: 1fr 1.4fr; padding-inline: 28px; }
@@ -79,4 +80,5 @@
   .case-article-form { display: block; min-height: 491px; margin: 165px -8px 120px; padding: 22px 20px; border-radius: 20px; }
   .case-article-form::before { display: none; }
   .case-article-form h2 { margin-bottom: 18px; font-size: 23px; line-height: 1.1; }
+  .case-article-form h2 b:last-child { display: inline; }
 }
