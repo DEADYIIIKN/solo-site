@@ -66,6 +66,23 @@ jobs:
           if-no-files-found: error
           retention-days: 1
 
+      - name: Export complete HOME-1 image
+        if: github.ref_name == 'codex/solo-service-pages-release'
+        run: |
+          docker save "${{ steps.meta.outputs.image }}:sha-${{ github.sha }}" | gzip > solo-site-image.tar.gz
+          sha256sum solo-site-image.tar.gz > solo-site-image.sha256
+
+      - name: Upload complete HOME-1 image
+        if: github.ref_name == 'codex/solo-service-pages-release'
+        uses: actions/upload-artifact@v4
+        with:
+          name: solo-site-home-image
+          path: |
+            solo-site-image.tar.gz
+            solo-site-image.sha256
+          if-no-files-found: error
+          retention-days: 1
+
   deploy-demo:
     if: ${{ false }}
     runs-on: ubuntu-latest
