@@ -234,6 +234,12 @@
   .service-bullets { gap: 26px 16px; }
 }
 
+@media (min-width: 768px) and (max-width: 900px) {
+  .service-hero-inner > p {
+    top: 186px;
+  }
+}
+
 @media (max-width: 767px) {
   .service-container { width: calc(100% - 32px); }
   .service-hero { height: 600px; }

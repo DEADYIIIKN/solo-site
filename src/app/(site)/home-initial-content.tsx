@@ -21,10 +21,10 @@ export function HomeInitialContent({ adCards, verticalCards, showCases, showServ
       <header className="bg-[#0d0300] text-white">
         <div className="mx-auto max-w-[1160px] px-6 py-12 sm:py-20">
           <nav aria-label="Основная навигация" className="flex flex-wrap gap-4 text-sm underline">
-            <a href="/#what-we-do-section">об агентстве</a>
-            {showCases && <a href="/#cases-section">кейсы</a>}
-            {showServices && <a href="/#services-section">услуги</a>}
-            <a href="/#footer-section">контакты</a>
+            <a href="#what-we-do-section">об агентстве</a>
+            {showCases && <a href="#cases-section">кейсы</a>}
+            {showServices && <a href="#services-section">услуги</a>}
+            <a href="#footer-section">контакты</a>
           </nav>
           <h1 className="mt-12 text-4xl leading-none sm:text-6xl lg:text-7xl">
             <i>{hero.titleTop}</i>{" "}<strong>{hero.titleBottom}</strong>
