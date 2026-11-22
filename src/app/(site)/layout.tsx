@@ -125,6 +125,7 @@ export default async function SiteLayout({
       <body className={`${montserrat.variable} ${montserrat.className} page-shell`}>
         <SiteMotionConfig>
           {children}
+          <noscript><style>{"#site-load-overlay { display: none }"}</style></noscript>
           <SiteLoadOverlay />
           <TgPopupHost />
           <YandexMetrikaNoScript settings={settings} />

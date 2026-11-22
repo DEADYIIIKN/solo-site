@@ -3,6 +3,8 @@ import type { MetadataRoute } from "next";
 import { publicSiteUrl } from "@/shared/config/public-site-url";
 import { getSiteSettings } from "@/shared/lib/get-site-settings";
 
+import { trsMotorsPath } from "@/widgets/service-page/trs-motors-path";
+
 export const revalidate = 60;
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
@@ -21,6 +23,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: "monthly" as const,
       priority: 0.8,
     })),
+    {
+      url: `${baseUrl}${trsMotorsPath}`,
+      changeFrequency: "monthly",
+      priority: 0.7,
+    },
     {
       url: `${baseUrl}/privacy`,
       lastModified: new Date(),

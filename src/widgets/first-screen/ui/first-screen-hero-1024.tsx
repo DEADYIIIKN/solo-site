@@ -32,16 +32,18 @@ export function FirstScreenHero1024({ onConsultationCtaClick }: FirstScreenHero1
       </p>
 
       {/* title "видеоконтент": 40,140 */}
-      <p className="absolute left-[40px] top-[140px] m-0 whitespace-nowrap text-[70px] font-normal italic leading-[0.9] text-white" style={{ fontFamily: "var(--font-family-display)" }}>
-        {firstScreenContent.titleTop}
-      </p>
+      <h1 className="pointer-events-none absolute inset-0 m-0">
+        <span className="absolute left-[40px] top-[140px] m-0 whitespace-nowrap text-[70px] font-normal italic leading-[0.9] text-white" style={{ fontFamily: "var(--font-family-display)" }}>
+          {firstScreenContent.titleTop}
+        </span>{" "}
 
-      {/* title "под бизнес-задачи бренда": 256,199 w728 */}
-      <p className="absolute left-[256px] top-[199px] m-0 w-[728px] text-[70px] font-bold leading-[0.9] text-white" style={{ fontFamily: "var(--font-family-display)" }}>
-        <span className="whitespace-nowrap">под{" "}бизнес-задачи</span>
-        <br />
-        бренда
-      </p>
+        {/* title "под бизнес-задачи бренда": 256,199 w728 */}
+        <span className="absolute left-[256px] top-[199px] m-0 w-[728px] text-[70px] font-bold leading-[0.9] text-white" style={{ fontFamily: "var(--font-family-display)" }}>
+          <span className="whitespace-nowrap">под{" "}бизнес-задачи</span>
+          <br />
+          бренда
+        </span>
+      </h1>
 
       {/* geo label: 84,603 */}
       <p className="absolute left-[84px] top-[598px] whitespace-nowrap text-[24px] font-bold leading-[1.2] text-white">

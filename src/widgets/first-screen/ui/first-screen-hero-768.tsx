@@ -12,23 +12,25 @@ export function FirstScreenHero768({ onConsultationCtaClick }: FirstScreenHero76
   return (
     <div className="absolute inset-0 z-10 overflow-visible">
       {/* title "видеоконтент": centered, 65,180 w638 */}
-      <p
-        className="absolute left-1/2 top-[180px] m-0 w-[638px] -translate-x-1/2 text-center text-[0px] leading-[0] text-white"
-        style={{ fontFamily: "var(--font-family-display)" }}
-      >
-        <span className="text-[80px] font-normal italic leading-[0.9]">
-          {firstScreenContent.titleTop}
-        </span>
-        <span className="text-[80px] leading-[0.9]">{" "}</span>
-      </p>
+      <h1 className="pointer-events-none absolute inset-0 m-0">
+        <span
+          className="absolute left-1/2 top-[180px] m-0 w-[638px] -translate-x-1/2 text-center text-[0px] leading-[0] text-white"
+          style={{ fontFamily: "var(--font-family-display)" }}
+        >
+          <span className="text-[80px] font-normal italic leading-[0.9]">
+            {firstScreenContent.titleTop}
+          </span>
+          <span className="text-[80px] leading-[0.9]">{" "}</span>
+        </span>{" "}
 
-      {/* title "под бизнес-задачи бренда": 147,256 w466 centered */}
-      <p
-        className="absolute left-[calc(50%-4px)] top-[256px] m-0 w-[466px] -translate-x-1/2 text-center text-[44px] font-bold leading-[0.9] text-white"
-        style={{ fontFamily: "var(--font-family-display)" }}
-      >
-        под{"\u00A0"}бизнес-задачи бренда
-      </p>
+        {/* title "под бизнес-задачи бренда": 147,256 w466 centered */}
+        <span
+          className="absolute left-[calc(50%-4px)] top-[256px] m-0 w-[466px] -translate-x-1/2 text-center text-[44px] font-bold leading-[0.9] text-white"
+          style={{ fontFamily: "var(--font-family-display)" }}
+        >
+          под{"\u00A0"}бизнес-задачи бренда
+        </span>
+      </h1>
 
       {/* subtitle: 135,447 w331 */}
       <p className="absolute left-[135px] top-[447px] w-[331px] text-[17px] font-normal leading-[1.2] text-white" style={{ letterSpacing: 0 }}>

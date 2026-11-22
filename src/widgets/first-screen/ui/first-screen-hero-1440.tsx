@@ -72,15 +72,17 @@ export function FirstScreenHero1440({ onConsultationCtaClick }: FirstScreenHero1
           {firstScreenContent.subtitle}
         </p>
 
-        <p className="absolute left-[140px] top-[162px] m-0 whitespace-nowrap text-[90px] font-normal italic leading-[0.9] text-white" style={{ fontFamily: "var(--font-family-display)" }}>
-          {firstScreenContent.titleTop}
-        </p>
+        <h1 className="pointer-events-none absolute inset-0 m-0">
+          <span className="absolute left-[140px] top-[162px] m-0 whitespace-nowrap text-[90px] font-normal italic leading-[0.9] text-white" style={{ fontFamily: "var(--font-family-display)" }}>
+            {firstScreenContent.titleTop}
+          </span>{" "}
 
-        <p className="absolute left-[367px] top-[243px] m-0 text-[90px] font-bold leading-[0.9] text-white" style={{ fontFamily: "var(--font-family-display)" }}>
-          <span className="whitespace-nowrap">под{"\u00A0"}бизнес-задачи</span>
-          <br />
-          бренда
-        </p>
+          <span className="absolute left-[367px] top-[243px] m-0 text-[90px] font-bold leading-[0.9] text-white" style={{ fontFamily: "var(--font-family-display)" }}>
+            <span className="whitespace-nowrap">под{"\u00A0"}бизнес-задачи</span>
+            <br />
+            бренда
+          </span>
+        </h1>
 
         <p className="absolute left-[162px] top-[703px] whitespace-nowrap text-[24px] font-bold leading-[1.2] text-white">
           {firstScreenContent.geoLabel}

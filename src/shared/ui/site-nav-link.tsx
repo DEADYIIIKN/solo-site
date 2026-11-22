@@ -232,7 +232,7 @@ function alignHashTarget(hash: string) {
   });
 }
 
-function scrollToHashTarget(hash: string) {
+function scrollToHashTarget(hash: string, fromPageLoad = false) {
   if (typeof window === "undefined" || !hash.startsWith("#")) return false;
 
   const target = resolveHashTarget(hash);
@@ -245,24 +245,33 @@ function scrollToHashTarget(hash: string) {
 
   clearPendingAnchorNavigationEffects();
   setAnchorNavigationActive(true, initialSurface);
-  window.history.pushState(null, "", hash);
+  if (!fromPageLoad) window.history.pushState(null, "", hash);
   window.scrollTo({
     top: nextTop,
-    behavior: prefersReducedMotion() ? "auto" : "smooth",
+    behavior: fromPageLoad || prefersReducedMotion() ? "instant" : "smooth",
   });
   scheduleAnchorNavigationCleanup(hash);
 
   return true;
 }
 
+export function restoreHomeAnchor() {
+  const hash = window.location.hash;
+  if (Object.hasOwn(INITIAL_HASH_NAVBAR_SURFACES, hash)) {
+    scrollToHashTarget(hash, true);
+  }
+}
+
 export function SiteNavLink({ href, onClick, ...props }: SiteNavLinkProps) {
   function handleClick(event: MouseEvent<HTMLAnchorElement>) {
     onClick?.(event);
 
+    const hash = href?.startsWith("/#") && window.location.pathname === "/" ? href.slice(1) : href;
+
     if (
       event.defaultPrevented ||
-      !href ||
-      !href.startsWith("#") ||
+      !hash ||
+      !hash.startsWith("#") ||
       isModifiedEvent(event) ||
       event.button !== 0
     ) {
@@ -271,11 +280,11 @@ export function SiteNavLink({ href, onClick, ...props }: SiteNavLinkProps) {
 
     event.preventDefault();
 
-    if (!scrollToHashTarget(href)) {
+    if (!scrollToHashTarget(hash)) {
       if (window.location.pathname.startsWith("/services/")) {
-        window.location.assign(`/${href}`);
+        window.location.assign(`/${hash}`);
       } else {
-        window.location.hash = href;
+        window.location.hash = hash;
       }
     }
   }

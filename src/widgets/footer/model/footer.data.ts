@@ -13,7 +13,9 @@ export const footerAssets = {
 
 export const footerNavItems = ["об агентстве", "кейсы", "услуги", "Новости"] as const;
 
-export const footerNavLinks = firstScreenNavLinks.filter((item) => item.label !== "Контакты");
+export const footerNavLinks = firstScreenNavLinks
+  .filter((item) => item.label !== "Контакты")
+  .map((item) => ({ ...item, href: item.href.startsWith("#") ? `/${item.href}` : item.href }));
 
 export function getFooterNavLinks(showNews: boolean) {
   return footerNavLinks.filter((item) => showNews || item.label !== "Новости");

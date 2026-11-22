@@ -18,6 +18,8 @@ import { FirstScreenCta } from "@/widgets/first-screen/ui/first-screen-cta";
 import { FooterSection } from "@/widgets/footer";
 import { LeadFormFields } from "@/widgets/lead-form/ui/lead-form-fields";
 
+import { ServiceHeader } from "./service-header";
+import { trsMotorsPath } from "./trs-motors-path";
 import "./service-page.css";
 
 const copy = {
@@ -29,6 +31,7 @@ const copy = {
     titleItalic: "Вертикальный",
     titleBold: ["видеоконтент", "для социальных сетей"],
     description: "Планируем, снимаем и монтируем серии роликов для соцсетей бренда.",
+    mobileDescription: "Снимаем серии роликов для брендов. От тем и сценариев до монтажа.",
     points: [
       ["Изучим", "ролики бренда", "и его конкурентов"],
       ["Подберём", "темы и героев", "и напишем сценарии"],
@@ -53,6 +56,7 @@ const copy = {
     titleItalic: "Рекламные",
     titleBold: ["ролики", "для брендов"],
     description: "От сценария и раскадровки до съёмки, монтажа и финальных версий.",
+    mobileDescription: "Сценарий, съёмка, монтаж и версии для разных площадок.",
     points: [
       ["Снимем", "рекламные ролики", "для запуска продукта, кампании", "или спецпроекта"],
       ["Снимем", "имиджевый ролик", "о бренде, команде или герое"],
@@ -74,20 +78,23 @@ const copy = {
 export function ServicePage({
   kind,
   tgChannelUrl,
+  featuredCase,
 }: {
   kind: keyof typeof copy;
   tgChannelUrl: string;
+  featuredCase?: CasesAdCard;
 }) {
   const content = copy[kind];
   const vertical = kind === "vertical";
   const carousel = useRef<HTMLDivElement>(null);
-  const [menuOpen, setMenuOpen] = useState(false);
   const [carouselBounds, setCarouselBounds] = useState({ start: true, end: false });
   const [selectedVertical, setSelectedVertical] = useState<CasesVerticalCard | null>(null);
   const [selectedAd, setSelectedAd] = useState<CasesAdCard | null>(null);
   const layout = useViewportLayout() || "1440";
   const mobile = layout === "360" || layout === "480";
-  const cards = vertical ? casesVerticalCards1440 : [casesAdCards1440[0], casesAdCards1440[2]];
+  const cards = vertical
+    ? casesVerticalCards1440
+    : [featuredCase ?? casesAdCards1440[0], ...casesAdCards1440.slice(1)];
 
   const scrollCases = (direction: number) => {
     const rail = carousel.current;
@@ -102,29 +109,7 @@ export function ServicePage({
     <main className="service-page" data-service={kind}>
       <section className="service-hero">
         <DarkSurfaceGrid />
-        <header className="service-container service-nav">
-          <Link aria-label="SOLO — на главную" className="service-logo" href="/">
-            <img alt="SOLO" src="/assets/figma/9656-first-screen-1440/logo.svg" />
-          </Link>
-          <nav aria-label="Основная навигация" className={menuOpen ? "is-open" : undefined} id="service-menu">
-            <Link href="/#what-we-do-section">об агентстве</Link>
-            <Link href="/#cases-section">кейсы</Link>
-            <Link href="/#services-section">услуги</Link>
-            <a href="#footer-section" onClick={() => setMenuOpen(false)}>контакты</a>
-          </nav>
-          <a className="service-phone" href="tel:+79689731168">+7 (968) 973-11-68</a>
-          <a className="service-nav-cta" href="#service-form">связаться</a>
-          <button
-            aria-controls="service-menu"
-            aria-expanded={menuOpen}
-            aria-label={menuOpen ? "Закрыть меню" : "Открыть меню"}
-            className="service-menu"
-            onClick={() => setMenuOpen(!menuOpen)}
-            type="button"
-          >
-            {menuOpen ? "×" : <span aria-hidden>⠿</span>}
-          </button>
-        </header>
+        <ServiceHeader formId="service-form" />
 
         <div className="service-container service-hero-inner">
           <h1><i>{content.heroItalic}</i><br /><b>{content.heroBold[0]}<br />{content.heroBold[1]}</b></h1>
@@ -147,7 +132,8 @@ export function ServicePage({
           <div className={`service-offer-card ${kind}`}>
             <div className="service-offer-header">
               <h2><i>{content.titleItalic}</i>{" "}<b>{content.titleBold[0]}<span>{content.titleBold[1]}</span></b></h2>
-              <p>{content.description}</p>
+              <p className="service-offer-description">{content.description}</p>
+              <p className="service-offer-description-mobile">{content.mobileDescription}</p>
               {vertical && <p className="service-package">Пакет <b>от 10 видео в месяц</b></p>}
               <a className="service-button" href="#service-form">бесплатная консультация</a>
             </div>
@@ -183,6 +169,25 @@ export function ServicePage({
         >
           {cards.map(card => {
             const title = "title" in card ? card.title.replace(" & ", "\n& ") : card.titleLines.join("\n");
+            if (!vertical && card.id === casesAdCards1440[0].id && "title" in card) {
+              return (
+                <div className="service-case service-case-featured" key={card.id}>
+                  <img alt="" loading="lazy" src={card.image} />
+                  <Link aria-label="Смотреть кейс TRS Motors" className="service-case-main-link" href={trsMotorsPath}>
+                    <span className="service-case-link-label" aria-hidden>
+                      <span className="service-case-link-wide">смотреть </span>кейс ↗
+                    </span>
+                    <span className="service-case-title">{title.toUpperCase()}</span>
+                    <span className="service-case-credits">{card.credits.join("\n")}</span>
+                  </Link>
+                  {card.detailVideoUrl && (
+                    <button aria-label="Смотреть ролик TRS Motors" className="service-case-watch" onClick={() => setSelectedAd(card)} type="button">
+                      <img alt="" src="/assets/figma/7255-play-button/subtract.svg" />
+                    </button>
+                  )}
+                </div>
+              );
+            }
             return (
               <button
                 aria-label={`Открыть кейс ${title.replaceAll("\n", " ")}`}
@@ -200,6 +205,18 @@ export function ServicePage({
           })}
         </div>
       </section>
+
+      {!vertical && (
+        <section aria-labelledby="service-estimate-title" className="service-estimate">
+          <div className="service-container service-estimate-card">
+            <div className="service-estimate-copy">
+              <h2 id="service-estimate-title"><i>Стоимость</i><br /><b>рекламного ролика</b></h2>
+              <p>Смету готовим по брифу. Бюджет зависит от сценария, количества съёмочных смен и объёма постпродакшна. В смете указываем состав работ и какие версии ролика вы получите.</p>
+            </div>
+            <a className="service-button service-estimate-button" href="#service-form">Запросить смету</a>
+          </div>
+        </section>
+      )}
 
       <section className="service-contact" id="service-form">
         <div className="service-container service-contact-grid">

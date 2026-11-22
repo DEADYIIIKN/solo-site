@@ -21,7 +21,7 @@ describe("showreel video source", () => {
 
     const { showreelVideoSrc } = await loadShowreelData();
 
-    expect(showreelVideoSrc).toBe("/assets/video/bts-ozon.mp4");
+    expect(showreelVideoSrc).toBe("/assets/video/bts-ozon-720p-v1.mp4");
   });
 
   it("uses NEXT_PUBLIC_SHOWREEL_VIDEO when provided", async () => {

@@ -17,6 +17,9 @@ import { siteConfig } from "@/shared/config/site";
 import { getSiteSettings } from "@/shared/lib/get-site-settings";
 import { getHomeStructuredData } from "@/shared/lib/site-structured-data";
 
+import { HomeInitialContent } from "./home-initial-content";
+import { HomeResponsiveContent } from "./home-responsive-content";
+
 /** Обновление с CMS без полной пересборки. */
 export const revalidate = 60;
 
@@ -60,33 +63,42 @@ export default async function HomePage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
         type="application/ld+json"
       />
-      {/* Без isolate/z-0: иначе stacking context первого блока оказывается под соседними секциями (sticky z-[40]) — навбар и fixed-модалки внутри блока не перекрывают страницу. */}
-      <div className="relative overflow-x-clip bg-[#0d0300]">
-        <DarkSurfaceGrid />
-        <FirstScreen showNews={settings.showNews} />
-        {settings.showShowreel && <Showreel />}
-      </div>
-      <BusinessGoals />
-      {settings.showTeam && <TeamSection />}
-      <PhilosophyClients />
-      {settings.showCases && (
-        <CasesSection adCards={adCards} verticalCards={verticalCards} />
-      )}
-      {settings.showServices && <ServicesSection />}
-      <nav
-        aria-label="Страницы услуг"
-        className="flex flex-wrap justify-center gap-6 bg-[#0d0300] px-4 py-8 text-sm text-white underline"
-      >
-        <Link href="/services/vertical-video">Вертикальные видео</Link>
-        <Link href="/services/reklamnye-roliki">Рекламные ролики</Link>
-      </nav>
-      {settings.showLevels && <LevelsSection />}
-      <LeadFormSection />
-      <FooterSection
-        showNews={settings.showNews}
-        showSecrets={settings.showSecrets}
-        tgChannelUrl={settings.tgChannelUrl}
-      />
+      <HomeResponsiveContent initial={
+        <HomeInitialContent
+          adCards={adCards}
+          showCases={settings.showCases}
+          showServices={settings.showServices}
+          verticalCards={verticalCards}
+        />
+      }>
+        {/* Без isolate/z-0: иначе stacking context первого блока оказывается под соседними секциями (sticky z-[40]) — навбар и fixed-модалки внутри блока не перекрывают страницу. */}
+        <div className="relative overflow-x-clip bg-[#0d0300]">
+          <DarkSurfaceGrid />
+          <FirstScreen showNews={settings.showNews} />
+          {settings.showShowreel && <Showreel />}
+        </div>
+        <BusinessGoals />
+        {settings.showTeam && <TeamSection />}
+        <PhilosophyClients />
+        {settings.showCases && (
+          <CasesSection adCards={adCards} verticalCards={verticalCards} />
+        )}
+        {settings.showServices && <ServicesSection />}
+        <nav
+          aria-label="Страницы услуг"
+          className="flex flex-wrap justify-center gap-6 bg-[#0d0300] px-4 py-8 text-sm text-white underline"
+        >
+          <Link href="/services/vertical-video">Вертикальные видео</Link>
+          <Link href="/services/reklamnye-roliki">Рекламные ролики</Link>
+        </nav>
+        {settings.showLevels && <LevelsSection />}
+        <LeadFormSection />
+        <FooterSection
+          showNews={settings.showNews}
+          showSecrets={settings.showSecrets}
+          tgChannelUrl={settings.tgChannelUrl}
+        />
+      </HomeResponsiveContent>
     </main>
   );
 }

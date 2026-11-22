@@ -43,6 +43,7 @@ type CaseModalVideoBlockProps = {
   playSize: number;
   className: string;
   imageSizes: string;
+  unoptimizedPoster?: boolean;
   /** Подпись для screen readers */
   videoLabel?: string;
 };
@@ -56,6 +57,7 @@ export function CaseModalVideoBlock({
   playSize,
   className,
   imageSizes,
+  unoptimizedPoster = false,
   videoLabel = "Видео кейса",
 }: CaseModalVideoBlockProps) {
   const videoRef = useRef<HTMLVideoElement | null>(null);
@@ -91,7 +93,7 @@ export function CaseModalVideoBlock({
   if (!hasVideo) {
     return (
       <div className={cn("relative overflow-hidden rounded-[12px]", className)}>
-        <Image alt="" className="object-cover" fill sizes={imageSizes} src={posterSrc} />
+        <Image alt="" className="object-cover" fill sizes={imageSizes} src={posterSrc} unoptimized={unoptimizedPoster} />
       </div>
     );
   }

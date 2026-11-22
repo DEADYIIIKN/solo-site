@@ -316,6 +316,7 @@ export function SiteLoadOverlay() {
 
   return (
     <div
+      id="site-load-overlay"
       aria-busy={!exiting}
       aria-hidden={exiting}
       className={cn(

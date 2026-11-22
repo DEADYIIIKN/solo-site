@@ -13,14 +13,16 @@ type FirstScreenHero360Props = {
 export function FirstScreenHero360({ onConsultationCtaClick }: FirstScreenHero360Props) {
   return (
     <div className="absolute inset-0 z-10 overflow-visible">
-      <p className="absolute left-1/2 top-[120px] m-0 w-[328px] -translate-x-1/2 text-center text-[0px] leading-[0] text-white" style={{ fontFamily: "var(--font-family-display)" }}>
-        <span className="text-[44px] font-normal italic leading-[0.9]">{firstScreenContent.titleTop}</span>
-        <span className="text-[44px] leading-[0.9]">{" "}</span>
-      </p>
+      <h1 className="pointer-events-none absolute inset-0 m-0">
+        <span className="absolute left-1/2 top-[120px] m-0 w-[328px] -translate-x-1/2 text-center text-[0px] leading-[0] text-white" style={{ fontFamily: "var(--font-family-display)" }}>
+          <span className="text-[44px] font-normal italic leading-[0.9]">{firstScreenContent.titleTop}</span>
+          <span className="text-[44px] leading-[0.9]">{" "}</span>
+        </span>{" "}
 
-      <p className="absolute left-[180px] top-[167px] m-0 w-[328px] -translate-x-1/2 text-center text-[24px] font-bold leading-[0.9] text-white" style={{ fontFamily: "var(--font-family-display)" }}>
-        под{"\u00A0"}бизнес-задачи бренда
-      </p>
+        <span className="absolute left-[180px] top-[167px] m-0 w-[328px] -translate-x-1/2 text-center text-[24px] font-bold leading-[0.9] text-white" style={{ fontFamily: "var(--font-family-display)" }}>
+          под{"\u00A0"}бизнес-задачи бренда
+        </span>
+      </h1>
 
       <p className="absolute left-[26px] top-[276px] w-[256px] text-[13px] font-normal leading-[1.2] text-white" style={{ letterSpacing: 0 }}>
         {firstScreenContent.subtitle}

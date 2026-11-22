@@ -12,15 +12,17 @@ export function FirstScreenHero480({ onConsultationCtaClick }: FirstScreenHero48
   return (
     <div className="absolute inset-0 z-10 overflow-visible">
       {/* title "видеоконтент": centered, top 140, w432 */}
-      <p className="absolute left-1/2 top-[140px] m-0 w-[432px] -translate-x-1/2 text-center text-[0px] leading-[0] text-white" style={{ fontFamily: "var(--font-family-display)" }}>
-        <span className="text-[55px] font-normal italic leading-[0.9]">{firstScreenContent.titleTop}</span>
-        <span className="text-[55px] leading-[0.9]">{" "}</span>
-      </p>
+      <h1 className="pointer-events-none absolute inset-0 m-0">
+        <span className="absolute left-1/2 top-[140px] m-0 w-[432px] -translate-x-1/2 text-center text-[0px] leading-[0] text-white" style={{ fontFamily: "var(--font-family-display)" }}>
+          <span className="text-[55px] font-normal italic leading-[0.9]">{firstScreenContent.titleTop}</span>
+          <span className="text-[55px] leading-[0.9]">{" "}</span>
+        </span>{" "}
 
-      {/* title "под бизнес-задачи бренда": centered, top 195, w328 */}
-      <p className="absolute left-[calc(50%-4px)] top-[195px] m-0 w-[328px] -translate-x-1/2 text-center text-[30px] font-bold leading-[0.9] text-white" style={{ fontFamily: "var(--font-family-display)" }}>
-        под{"\u00A0"}бизнес-задачи бренда
-      </p>
+        {/* title "под бизнес-задачи бренда": centered, top 195, w328 */}
+        <span className="absolute left-[calc(50%-4px)] top-[195px] m-0 w-[328px] -translate-x-1/2 text-center text-[30px] font-bold leading-[0.9] text-white" style={{ fontFamily: "var(--font-family-display)" }}>
+          под{"\u00A0"}бизнес-задачи бренда
+        </span>
+      </h1>
 
       {/* subtitle: 54,323 w270 */}
       <p className="absolute left-[54px] top-[323px] w-[270px] text-[15px] font-normal leading-[1.2] text-white" style={{ letterSpacing: 0 }}>
