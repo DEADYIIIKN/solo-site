@@ -12,6 +12,7 @@ import {
   type CasesAdCard,
   type CasesVerticalCard,
 } from "@/widgets/cases/model/cases.data";
+import { ModalPlayOverlay } from "@/widgets/cases/ui/case-modal-video-block";
 import { CasesAdDetailModal } from "@/widgets/cases/ui/cases-ad-detail-modal";
 import { CasesVerticalDetailModal } from "@/widgets/cases/ui/cases-vertical-detail-modal";
 import { FirstScreenCta } from "@/widgets/first-screen/ui/first-screen-cta";
@@ -24,8 +25,12 @@ import { copy } from "./service-copy";
 
 export function ServicePage({
   kind,
+  verticalCards = casesVerticalCards1440,
+  adCards = casesAdCards1440,
   tgChannelUrl,
 }: {
+  verticalCards?: readonly CasesVerticalCard[];
+  adCards?: readonly CasesAdCard[];
   kind: keyof typeof copy;
   tgChannelUrl: string;
 }) {
@@ -38,7 +43,7 @@ export function ServicePage({
   const [selectedAd, setSelectedAd] = useState<CasesAdCard | null>(null);
   const layout = useViewportLayout() || "1440";
   const mobile = layout === "360" || layout === "480";
-  const cards = vertical ? casesVerticalCards1440 : [casesAdCards1440[0], casesAdCards1440[2]];
+  const cards = vertical ? verticalCards : adCards;
 
   const scrollCases = (direction: number) => {
     const rail = carousel.current;
@@ -134,9 +139,10 @@ export function ServicePage({
         >
           {cards.map(card => {
             const title = "title" in card ? card.title.replace(" & ", "\n& ") : card.titleLines.join("\n");
+            const playable = Boolean(card.detailVideoUrl?.trim());
             return (
               <button
-                aria-label={`Открыть кейс ${title.replaceAll("\n", " ")}`}
+                aria-label={`${playable ? "Смотреть ролик" : "Открыть кейс"} ${title.replaceAll("\n", " ")}`}
                 className="service-case"
                 key={card.id}
                 onClick={() => "title" in card ? setSelectedAd(card) : setSelectedVertical(card)}
@@ -144,7 +150,7 @@ export function ServicePage({
               >
                 <img alt="" loading="lazy" src={card.image} />
                 <span className="service-case-title">{title.toUpperCase()}</span>
-                {vertical && <span aria-hidden className="service-play">▶</span>}
+                {playable && <span aria-hidden className="service-play">{vertical ? "▶" : <ModalPlayOverlay sizePx={25} />}</span>}
                 <span className="service-case-credits">{card.credits.join("\n")}</span>
               </button>
             );
@@ -182,8 +188,8 @@ export function ServicePage({
       </section>
 
       <FooterSection showNews={false} showSecrets={false} tgChannelUrl={tgChannelUrl} />
-      <CasesVerticalDetailModal card={selectedVertical} layout={layout} onClose={() => setSelectedVertical(null)} open={!!selectedVertical} />
-      <CasesAdDetailModal card={selectedAd} layout={layout} onClose={() => setSelectedAd(null)} open={!!selectedAd} />
+      <CasesVerticalDetailModal playOnOpen card={selectedVertical} layout={layout} onClose={() => setSelectedVertical(null)} open={!!selectedVertical} />
+      <CasesAdDetailModal playOnOpen card={selectedAd} layout={layout} onClose={() => setSelectedAd(null)} open={!!selectedAd} />
     </main>
   );
 }

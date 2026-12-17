@@ -127,7 +127,7 @@ export default async function SiteLayout({
       </head>
       <body className={`${montserrat.variable} ${montserrat.className} page-shell`}>
         <SiteMotionConfig>
-          <ServiceStartupBoundary services={serviceSummaries}>{children}</ServiceStartupBoundary>
+          <ServiceStartupBoundary showServices={settings.showServices} services={serviceSummaries}>{children}</ServiceStartupBoundary>
           <SiteLoadOverlay />
           <TgPopupHost />
           <YandexMetrikaNoScript settings={settings} />

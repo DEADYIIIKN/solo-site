@@ -295,3 +295,12 @@
   .service-bullets p { font-size: 14px; line-height: 17px; }
   .service-form-card { min-height: 0; margin-inline: -6px; padding: 20px; border-radius: 20px; }
 }
+
+.service-carousel.advertising .service-play {
+  background: transparent;
+  top: 7px;
+  right: 7px;
+  left: auto;
+  width: 25px;
+  line-height: 25px;
+}

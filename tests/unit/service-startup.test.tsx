@@ -48,3 +48,18 @@ for (const [path, title] of [
     expect(container.innerHTML).toBe('<main><video controls=""></video></main>');
   });
 }
+
+it("keeps both native home links on a rejected shared import", async () => {
+  vi.spyOn(console, "error").mockImplementation(() => {});
+  const Page = lazy(async () => failure());
+  const container = document.body.appendChild(document.createElement("div"));
+  container.innerHTML = "<main>SSR</main>";
+  render(<ServiceStartupBoundary services={serviceSummaries}><Page /></ServiceStartupBoundary>,
+    { container, hydrate: true });
+  const links = await screen.findAllByRole("link");
+  expect(links.map(link => link.getAttribute("href"))).toEqual([
+    "/services/vertical-video", "/services/reklamnye-roliki",
+  ]);
+  expect(container.querySelectorAll("#services-section")).toHaveLength(1);
+  expect(container.querySelector("nav")).toBeNull();
+});

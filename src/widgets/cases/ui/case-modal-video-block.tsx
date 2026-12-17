@@ -6,7 +6,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { cn } from "@/shared/lib/utils";
 
 /** Figma: круг + треугольник play поверх превью */
-function ModalPlayOverlay({ sizePx }: { sizePx: number }) {
+export function ModalPlayOverlay({ sizePx }: { sizePx: number }) {
   const s = sizePx;
   return (
     <div
@@ -36,6 +36,7 @@ function ModalPlayOverlay({ sizePx }: { sizePx: number }) {
 
 type CaseModalVideoBlockProps = {
   /** Открыта ли модалка — при закрытии сбрасываем воспроизведение */
+  playOnOpen?: boolean;
   modalOpen: boolean;
   posterSrc: string;
   /** URL видео из CMS (Media); без него — только постер, без кнопки play */
@@ -50,6 +51,7 @@ type CaseModalVideoBlockProps = {
 const OVERLAY_MS = 380;
 
 export function CaseModalVideoBlock({
+  playOnOpen = false,
   modalOpen,
   posterSrc,
   videoUrl,
@@ -59,6 +61,7 @@ export function CaseModalVideoBlock({
   videoLabel = "Видео кейса",
 }: CaseModalVideoBlockProps) {
   const videoRef = useRef<HTMLVideoElement | null>(null);
+  const playButtonRef = useRef<HTMLButtonElement | null>(null);
   /** Показывать крупную кнопку play поверх (пауза / конец / ещё не стартовали) */
   const [showPlayOverlay, setShowPlayOverlay] = useState(true);
 
@@ -72,12 +75,19 @@ export function CaseModalVideoBlock({
   }, []);
 
   useEffect(() => {
-    if (!modalOpen) resetVideo();
-  }, [modalOpen, resetVideo]);
-
-  useEffect(() => {
     resetVideo();
-  }, [posterSrc, videoUrl, resetVideo]);
+    const video = videoRef.current;
+    if (!modalOpen || !playOnOpen || !video || !videoUrl?.trim()) return;
+    let active = true;
+    // A browser may require a second gesture. Keep the manual control available.
+    void video.play().catch(() => {
+      if (active) setShowPlayOverlay(true);
+    });
+    return () => {
+      active = false;
+      video.pause();
+    };
+  }, [modalOpen, playOnOpen, posterSrc, videoUrl, resetVideo]);
 
   const togglePlayPause = useCallback(() => {
     const v = videoRef.current;
@@ -106,6 +116,7 @@ export function CaseModalVideoBlock({
         preload="metadata"
         ref={videoRef}
         src={videoUrl}
+        style={{ width: "100%", height: "100%", objectFit: "cover" }}
         tabIndex={showPlayOverlay ? -1 : 0}
         onClick={togglePlayPause}
         onEnded={() => setShowPlayOverlay(true)}
@@ -116,9 +127,13 @@ export function CaseModalVideoBlock({
           }
         }}
         onPause={() => setShowPlayOverlay(true)}
-        onPlaying={() => setShowPlayOverlay(false)}
+        onPlaying={() => {
+          if (document.activeElement === playButtonRef.current) videoRef.current?.focus();
+          setShowPlayOverlay(false);
+        }}
       />
       <button
+        ref={playButtonRef}
         aria-hidden={!showPlayOverlay}
         aria-label="Воспроизвести видео"
         className={cn(

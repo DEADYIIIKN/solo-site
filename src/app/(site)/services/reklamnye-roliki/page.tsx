@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 
 import { getSiteSettings } from "@/shared/lib/get-site-settings";
+import { getCasesForSite } from "@/widgets/cases/lib/get-cases-for-site";
 import { ServicePage } from "@/widgets/service-page/service-page";
 
 const title = "Производство рекламных роликов";
@@ -15,9 +16,9 @@ export const metadata: Metadata = {
 };
 
 export default async function AdvertisingVideoPage() {
-  const settings = await getSiteSettings();
+  const [settings, cases] = await Promise.all([getSiteSettings(), getCasesForSite()]);
 
   return (
-    <ServicePage kind="advertising" tgChannelUrl={settings.tgChannelUrl} />
+    <ServicePage adCards={cases.adCards} kind="advertising" tgChannelUrl={settings.tgChannelUrl} />
   );
 }

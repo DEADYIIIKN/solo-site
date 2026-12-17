@@ -2,6 +2,7 @@
 
 /* eslint-disable @next/next/no-img-element -- svg из public */
 
+import { ServicePointText, VerticalServiceLink } from "@/widgets/services/ui/service-links";
 import { useId, type CSSProperties } from "react";
 
 import { dispatchOpenConsultationModal } from "@/shared/lib/open-consultation-modal";
@@ -281,7 +282,7 @@ function PointCol({
         style={{ fontSize: fontPx, maxWidth: width }}
       >
         <span className="font-bold">{lead}</span>
-        {text}
+        <ServicePointText text={text} />
       </p>
     </div>
   );
@@ -386,7 +387,7 @@ function Points360({
               style={{ top: row.textTop, fontSize: fontPx, maxWidth: textW }}
             >
               <span className="font-bold">{p.lead}</span>
-              {p.text}
+              <ServicePointText text={p.text} />
             </p>
           </div>
         );
@@ -445,8 +446,10 @@ function VerticalCard768() {
           maxWidth: s.title.maxW,
         }}
       >
-        <span className="font-normal italic">{v.titleItalic}</span>
-        <span>{v.titleBold}</span>
+        <VerticalServiceLink>
+          <span className="font-normal italic">{v.titleItalic}</span>
+          <span>{v.titleBold}</span>
+        </VerticalServiceLink>
       </p>
       <p
         className="absolute z-[3] m-0 font-normal leading-[1.2] text-white whitespace-nowrap"
@@ -614,8 +617,10 @@ function VerticalCard480() {
           maxWidth: s.title.maxW,
         }}
       >
-        <span className="font-normal italic">{v.titleItalic}</span>
-        <span>{v.titleBold}</span>
+        <VerticalServiceLink>
+          <span className="font-normal italic">{v.titleItalic}</span>
+          <span>{v.titleBold}</span>
+        </VerticalServiceLink>
       </p>
       <p
         className="absolute z-[3] m-0 font-normal leading-[1.2] text-white"
@@ -793,8 +798,10 @@ function VerticalCard360() {
           maxWidth: s.title.maxW,
         }}
       >
-        <span className="font-normal italic">{v.titleItalic}</span>
-        <span>{v.titleBold}</span>
+        <VerticalServiceLink>
+          <span className="font-normal italic">{v.titleItalic}</span>
+          <span>{v.titleBold}</span>
+        </VerticalServiceLink>
       </p>
       <p
         className="absolute z-[3] m-0 font-normal leading-[1.2] text-white"

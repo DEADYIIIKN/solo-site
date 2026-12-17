@@ -654,3 +654,46 @@ body > div:first-child {
     scroll-behavior: auto !important;
   }
 }
+
+.home-service-link {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.1em;
+}
+
+.home-service-link:hover {
+  text-decoration-thickness: 2px;
+}
+
+.home-service-link:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+
+/* Не перекрывать фокус первой карточки при возврате с клавиатуры,
+   в том числе когда анимация прокрутки отключена. */
+[data-service-card="vertical"]:has(:focus-visible) + [data-service-card="commercial"] {
+  transform: translateY(460px) !important;
+}
+
+/* Штатный выход React занимает около 2,4 с. Если приложение не
+   стартовало, CSS сам отпускает и экран, и прокрутку. Без анимаций
+   безопасное исходное состояние тоже оставляет страницу доступной. */
+#site-load-overlay {
+  visibility: hidden;
+  animation: site-load-cover 1ms 4s backwards;
+}
+
+@keyframes site-load-cover {
+  from, to { visibility: visible; }
+}
+
+@media (scripting: enabled) {
+  body:has(#site-load-overlay[aria-busy="true"]) {
+    animation: site-load-lock 1ms 4s backwards;
+  }
+}
+
+@keyframes site-load-lock {
+  from, to { overflow: hidden; }
+}

@@ -3,6 +3,7 @@
 import { usePathname } from "next/navigation";
 import { Component, type ReactNode } from "react";
 
+import { HomeInitialServices } from "./home-initial-services";
 import type { serviceSummaries } from "./service-summaries";
 
 type Props = { children: ReactNode; fallback: ReactNode };
@@ -45,13 +46,15 @@ function ServiceSummary({ service }: { service: Services[keyof Services] }) {
   );
 }
 
-export function ServiceStartupBoundary({ children, services }: { children: ReactNode; services: Services }) {
+export function ServiceStartupBoundary({ children, services, showServices = true }: { showServices?: boolean; children: ReactNode; services: Services }) {
   const pathname = usePathname();
   // Never import the interactive service tree (including next/image) into this boundary.
   const service = pathname === "/services/vertical-video" || pathname === "/services/reklamnye-roliki"
     ? services?.[pathname]
     : undefined;
-  const recovery = service ? <ServiceSummary service={service} /> : null;
+  const recovery = pathname === "/" && showServices
+    ? <HomeInitialServices />
+    : service ? <ServiceSummary service={service} /> : null;
   if (!recovery) return children;
   return <ChunkBoundary key={pathname} fallback={recovery}>{children}</ChunkBoundary>;
 }

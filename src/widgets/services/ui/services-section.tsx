@@ -1,5 +1,7 @@
 "use client";
 
+import { HomeInitialServices } from "@/app/(site)/home-initial-services";
+
 import { useViewportLayout } from "@/shared/lib/use-viewport-layout";
 import { ServicesSectionBelow1024 } from "@/widgets/services/ui/services-section-below-1024";
 import { ServicesSection1024 } from "@/widgets/services/ui/services-section-1024";
@@ -9,7 +11,7 @@ export function ServicesSection() {
   const layout = useViewportLayout();
 
   if (!layout) {
-    return <div id="services-section" />;
+    return <HomeInitialServices />;
   }
 
   return (
