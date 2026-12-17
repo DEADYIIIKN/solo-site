@@ -1,0 +1,43 @@
+name: Isolated site check
+on:
+  push:
+    branches: ['ci/**', 'feature/**', 'fix/**']
+  pull_request:
+    branches: [main]
+permissions:
+  contents: read
+concurrency:
+  group: isolated-site-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Build local image
+        run: docker build -t site-check .
+      - name: Boot twice with a disposable database
+        run: |
+          set -eu
+          export PAYLOAD_SECRET="$(openssl rand -hex 32)"
+          docker volume create site-db
+          trap 'docker rm -f smoke || true; docker volume rm site-db' EXIT
+          for attempt in 1 2; do
+            docker run -d --network none --name smoke -v site-db:/data -e PAYLOAD_SECRET -e DATABASE_URL=file:/data/site.db -e HOSTNAME=0.0.0.0 site-check
+            for i in {1..45}; do
+              if docker exec smoke node -e 'fetch("http://127.0.0.1:3000/",{signal:AbortSignal.timeout(4000)}).then(r=>process.exit(r.ok?0:1))' >/dev/null 2>&1; then
+                echo "Boot $attempt passed"
+                break
+              fi
+              if [ "$(docker inspect -f '{{.State.Running}}' smoke)" != true ] || [ "$i" = 45 ]; then
+                docker logs smoke 2>&1 | grep -Eo 'SQLITE_[A-Z_]+|[A-Za-z]+Error' | sort -u || true
+                exit 1
+              fi
+              sleep 2
+            done
+            docker exec smoke test -s /data/site.db
+            docker rm -f smoke
+          done
