@@ -10,6 +10,9 @@ import { TgPopupHost } from "@/widgets/tg-popup";
 
 import { SiteMotionConfig } from "./motion-config-provider";
 
+import { ServiceStartupBoundary } from "./service-startup-boundary";
+import { serviceSummaries } from "./service-summaries";
+
 import "../globals.css";
 
 export const revalidate = 60;
@@ -124,7 +127,7 @@ export default async function SiteLayout({
       </head>
       <body className={`${montserrat.variable} ${montserrat.className} page-shell`}>
         <SiteMotionConfig>
-          {children}
+          <ServiceStartupBoundary services={serviceSummaries}>{children}</ServiceStartupBoundary>
           <SiteLoadOverlay />
           <TgPopupHost />
           <YandexMetrikaNoScript settings={settings} />
