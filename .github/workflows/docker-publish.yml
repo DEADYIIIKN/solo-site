@@ -1,7 +1,9 @@
 name: SOLO site verified image
 on:
   push:
-    branches: ['release/home-site-*']
+    branches: [main, 'release/home-site-*']
+  pull_request:
+    branches: [main]
   workflow_dispatch:
 permissions:
   contents: read
@@ -9,7 +11,11 @@ concurrency:
   group: site-build-${{ github.ref }}
   cancel-in-progress: false
 jobs:
+  services:
+    uses: ./.github/workflows/qa18.yml
   package:
+    needs: services
+    if: github.event_name != 'pull_request'
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
