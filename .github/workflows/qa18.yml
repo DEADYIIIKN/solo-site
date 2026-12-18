@@ -1,5 +1,6 @@
 name: QA18 isolated services
 on:
+  workflow_call:
   push:
     branches: [ 'qa/solo-release-42' ]
 permissions:
