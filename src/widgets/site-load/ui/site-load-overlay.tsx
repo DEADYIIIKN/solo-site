@@ -302,15 +302,9 @@ export function SiteLoadOverlay() {
 
   useEffect(() => {
     if (!exiting) return;
-    document.body.style.overflow = "";
     const t = window.setTimeout(() => setVisible(false), EXIT_DUR_MS);
     return () => window.clearTimeout(t);
   }, [exiting]);
-
-  useEffect(() => {
-    if (visible && !exiting) document.body.style.overflow = "hidden";
-    return () => { document.body.style.overflow = ""; };
-  }, [visible, exiting]);
 
   if (!visible) return null;
 

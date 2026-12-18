@@ -12,6 +12,7 @@ import {
   type CasesAdCard,
   type CasesVerticalCard,
 } from "@/widgets/cases/model/cases.data";
+import { ModalPlayOverlay } from "@/widgets/cases/ui/case-modal-video-block";
 import { CasesAdDetailModal } from "@/widgets/cases/ui/cases-ad-detail-modal";
 import { CasesVerticalDetailModal } from "@/widgets/cases/ui/cases-vertical-detail-modal";
 import { FirstScreenCta } from "@/widgets/first-screen/ui/first-screen-cta";
@@ -22,64 +23,17 @@ import { ServiceHeader } from "./service-header";
 import { trsMotorsPath } from "./trs-motors-path";
 import "./service-page.css";
 
-const copy = {
-  vertical: {
-    heroItalic: "вертикальное",
-    heroBold: ["видео для", "соцсетей"],
-    heroDescription: "От 10 роликов в месяц. Придумываем темы, снимаем и разбираем статистику.",
-    heroImage: "/assets/figma/9656-first-screen-1440/hero-image.jpg",
-    titleItalic: "Вертикальный",
-    titleBold: ["видеоконтент", "для социальных сетей"],
-    description: "Планируем, снимаем и монтируем серии роликов для соцсетей бренда.",
-    mobileDescription: "Снимаем серии роликов для брендов. От тем и сценариев до монтажа.",
-    points: [
-      ["Изучим", "ролики бренда", "и его конкурентов"],
-      ["Подберём", "темы и героев", "и напишем сценарии"],
-      ["Подготовим", "план съёмок", "и снимем серию"],
-      ["Смонтируем", "ролики с титрами", "и звуком для публикации"],
-      ["Разберём", "статистику и решим,", "что повторить в следующей серии"],
-    ],
-    bullets: [
-      <><b>выберем</b><br /><i>задачи для серии</i></>,
-      <><b>подберём </b><i>форматы</i><br /><b>для ваших соцсетей</b></>,
-      <><b>обсудим </b><i>съёмку</i><br /><b>и объём пакета</b></>,
-      <><i>наметим темы</i><br /><b>для первых роликов</b></>,
-    ],
-    formDescription: "Пришлите ссылку на соцсети бренда и расскажите, что хотите снимать.",
-    placeholder: "Ссылка на соцсети и задача (необязательно)",
-  },
-  advertising: {
-    heroItalic: "рекламные",
-    heroBold: ["ролики для", "брендов"],
-    heroDescription: "Один ролик или серия в общей концепции. Сценарий, съёмка и версии для площадок.",
-    heroImage: "/assets/services/advertising-hero.webp",
-    titleItalic: "Рекламные",
-    titleBold: ["ролики", "для брендов"],
-    description: "От сценария и раскадровки до съёмки, монтажа и финальных версий.",
-    mobileDescription: "Сценарий, съёмка, монтаж и версии для разных площадок.",
-    points: [
-      ["Снимем", "рекламные ролики", "для запуска продукта, кампании", "или спецпроекта"],
-      ["Снимем", "имиджевый ролик", "о бренде, команде или герое"],
-      ["Возьмём на себя", "сценарий,", "съёмку и монтаж"],
-      ["Адаптируем", "длину и кадр", "под место показа"],
-      ["Покажем", "детали продукта", "с помощью 3D и анимации"],
-    ],
-    bullets: [
-      <><b>обсудим</b><br /><i>ваш продукт</i></>,
-      <><b>разберём </b><i>задачу</i><br /><b>и формат ролика</b></>,
-      <><b>уточним </b><i>сроки</i><br /><b>и бюджет</b></>,
-      <><i>определим версии</i><br /><b>для площадок</b></>,
-    ],
-    formDescription: "Расскажите, что рекламируем и где будет выходить ролик.",
-    placeholder: "Продукт, площадки и задача (необязательно)",
-  },
-} as const;
+import { copy } from "./service-copy";
 
 export function ServicePage({
   kind,
+  verticalCards = casesVerticalCards1440,
+  adCards = casesAdCards1440,
   tgChannelUrl,
   featuredCase,
 }: {
+  verticalCards?: readonly CasesVerticalCard[];
+  adCards?: readonly CasesAdCard[];
   kind: keyof typeof copy;
   tgChannelUrl: string;
   featuredCase?: CasesAdCard;
@@ -92,9 +46,9 @@ export function ServicePage({
   const [selectedAd, setSelectedAd] = useState<CasesAdCard | null>(null);
   const layout = useViewportLayout() || "1440";
   const mobile = layout === "360" || layout === "480";
-  const cards = vertical
-    ? casesVerticalCards1440
-    : [featuredCase ?? casesAdCards1440[0], ...casesAdCards1440.slice(1)];
+  const cards = vertical ? verticalCards : featuredCase
+    ? [featuredCase, ...adCards.filter(card => card.id !== featuredCase.id && !card.isTrsFeatured)]
+    : adCards;
 
   const scrollCases = (direction: number) => {
     const rail = carousel.current;
@@ -169,6 +123,7 @@ export function ServicePage({
         >
           {cards.map(card => {
             const title = "title" in card ? card.title.replace(" & ", "\n& ") : card.titleLines.join("\n");
+            const playable = Boolean(card.detailVideoUrl?.trim());
             if (!vertical && card.id === casesAdCards1440[0].id && "title" in card) {
               return (
                 <div className="service-case service-case-featured" key={card.id}>
@@ -180,7 +135,7 @@ export function ServicePage({
                     <span className="service-case-title">{title.toUpperCase()}</span>
                     <span className="service-case-credits">{card.credits.join("\n")}</span>
                   </Link>
-                  {card.detailVideoUrl && (
+                  {playable && (
                     <button aria-label="Смотреть ролик TRS Motors" className="service-case-watch" onClick={() => setSelectedAd(card)} type="button">
                       <img alt="" src="/assets/figma/7255-play-button/subtract.svg" />
                     </button>
@@ -190,7 +145,7 @@ export function ServicePage({
             }
             return (
               <button
-                aria-label={`Открыть кейс ${title.replaceAll("\n", " ")}`}
+                aria-label={`${playable ? "Смотреть ролик" : "Открыть кейс"} ${title.replaceAll("\n", " ")}`}
                 className="service-case"
                 key={card.id}
                 onClick={() => "title" in card ? setSelectedAd(card) : setSelectedVertical(card)}
@@ -198,7 +153,7 @@ export function ServicePage({
               >
                 <img alt="" loading="lazy" src={card.image} />
                 <span className="service-case-title">{title.toUpperCase()}</span>
-                {vertical && <span aria-hidden className="service-play">▶</span>}
+                {playable && <span aria-hidden className="service-play">{vertical ? "▶" : <ModalPlayOverlay sizePx={25} />}</span>}
                 <span className="service-case-credits">{card.credits.join("\n")}</span>
               </button>
             );
@@ -248,8 +203,8 @@ export function ServicePage({
       </section>
 
       <FooterSection showNews={false} showSecrets={false} tgChannelUrl={tgChannelUrl} />
-      <CasesVerticalDetailModal card={selectedVertical} layout={layout} onClose={() => setSelectedVertical(null)} open={!!selectedVertical} />
-      <CasesAdDetailModal card={selectedAd} layout={layout} onClose={() => setSelectedAd(null)} open={!!selectedAd} />
+      <CasesVerticalDetailModal playOnOpen card={selectedVertical} layout={layout} onClose={() => setSelectedVertical(null)} open={!!selectedVertical} />
+      <CasesAdDetailModal playOnOpen card={selectedAd} layout={layout} onClose={() => setSelectedAd(null)} open={!!selectedAd} />
     </main>
   );
 }

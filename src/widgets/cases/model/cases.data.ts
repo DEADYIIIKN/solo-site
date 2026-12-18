@@ -105,6 +105,7 @@ export type CasesSectionCardsProps = {
 };
 
 export type CasesAdCard = {
+  isTrsFeatured?: boolean;
   id: string;
   image: string;
   title: string;

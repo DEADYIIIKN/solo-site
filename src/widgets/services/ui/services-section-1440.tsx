@@ -2,6 +2,8 @@
 
 /* eslint-disable @next/next/no-img-element -- svg из public + маркеры */
 
+import { revealServiceCard } from "@/widgets/services/lib/reveal-service-card";
+import { ServicePointText, VerticalServiceLink } from "@/widgets/services/ui/service-links";
 import { useCallback, useId, useState, type CSSProperties } from "react";
 
 import { dispatchOpenConsultationModal } from "@/shared/lib/open-consultation-modal";
@@ -146,7 +148,7 @@ function CommercialPointCell({
         style={{ width: maxTextPx, maxWidth: maxTextPx }}
       >
         <span className="font-bold">{lead}</span>
-        {text}
+        <ServicePointText text={text} />
       </p>
     </div>
   );
@@ -246,8 +248,10 @@ function VerticalCard1440() {
           className="absolute z-[3] m-0 w-[838px] text-[40px] font-bold leading-[0.9] tracking-[-0.8px] text-white"
           style={{ left: V_HERO.title.left, top: V_HERO.title.top }}
         >
-          <span className="font-normal italic">{v.titleItalic}</span>
-          <span>{v.titleBold}</span>
+          <VerticalServiceLink>
+            <span className="font-normal italic">{v.titleItalic}</span>
+            <span>{v.titleBold}</span>
+          </VerticalServiceLink>
         </p>
         <p
           className="absolute z-[3] m-0 max-w-[838px] whitespace-nowrap text-[17px] font-normal leading-[1.2] text-white"
@@ -433,12 +437,18 @@ export function ServicesSection1440() {
                   </SectionEyebrowRow>
                 </div>
 
-                <div className="absolute left-[335px] top-[120px] z-[1]">
+                <div
+                  className="absolute left-[335px] top-[120px] z-[1]"
+                  data-service-card="vertical"
+                  onFocusCapture={revealServiceCard}
+                >
                   <VerticalCard1440 />
                 </div>
 
                 <div
                   className="absolute left-[335px] z-[5] will-change-transform"
+                  data-service-card="commercial"
+                  onFocusCapture={revealServiceCard}
                   style={{
                     top: SERVICES_CARD2_TOP_END_PX,
                     transform: `translate3d(0, ${slidePx}px, 0)`,

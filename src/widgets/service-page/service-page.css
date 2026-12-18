@@ -366,3 +366,12 @@
   .service-case-link-wide { display: none; }
   .service-case-watch { top: 7px; right: 7px; width: 25px; height: 25px; }
 }
+
+.service-carousel.advertising .service-play {
+  background: transparent;
+  top: 7px;
+  right: 7px;
+  left: auto;
+  width: 25px;
+  line-height: 25px;
+}

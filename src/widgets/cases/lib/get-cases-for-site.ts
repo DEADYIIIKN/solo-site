@@ -92,6 +92,7 @@ export async function getCasesForSite(): Promise<{
           .filter((x): x is string => Boolean(x));
         const adVideoUrl = payloadMediaSrc(doc.detailVideo as PayloadMediaLike);
         const card: CasesAdCard = {
+          isTrsFeatured: doc.internalKey === casesAdCards1440[0].id,
           id: String(doc.id),
           image,
           title: String(doc.title ?? ""),

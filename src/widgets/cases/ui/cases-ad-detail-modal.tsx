@@ -15,6 +15,7 @@ const MODAL_MS = 320;
 export type CasesAdDetailLayout = "1440" | "1024" | "768" | "480" | "360";
 
 type CasesAdDetailModalProps = {
+  playOnOpen?: boolean;
   open: boolean;
   onClose: () => void;
   card: CasesAdCard | null;
@@ -142,7 +143,7 @@ function AdModalTaskResultStacked({
   );
 }
 
-export function CasesAdDetailModal({ open, onClose, card, layout }: CasesAdDetailModalProps) {
+export function CasesAdDetailModal({ playOnOpen, open, onClose, card, layout }: CasesAdDetailModalProps) {
   const titleId = useId();
   const [shouldRender, setShouldRender] = useState(false);
   const [isEntered, setIsEntered] = useState(false);
@@ -251,6 +252,7 @@ export function CasesAdDetailModal({ open, onClose, card, layout }: CasesAdDetai
                 <CaseModalVideoBlock
                   className="h-[260px] w-[463px] shrink-0"
                   imageSizes="463px"
+                  playOnOpen={playOnOpen}
                   modalOpen={open}
                   playSize={playSize}
                   posterSrc={card.image}
@@ -296,6 +298,7 @@ export function CasesAdDetailModal({ open, onClose, card, layout }: CasesAdDetai
                 <CaseModalVideoBlock
                   className="h-[180px] w-[320px] shrink-0"
                   imageSizes="320px"
+                  playOnOpen={playOnOpen}
                   modalOpen={open}
                   playSize={playSize}
                   posterSrc={card.image}
@@ -328,6 +331,7 @@ export function CasesAdDetailModal({ open, onClose, card, layout }: CasesAdDetai
               <CaseModalVideoBlock
                 className="h-[175px] w-[312px] shrink-0"
                 imageSizes="312px"
+                playOnOpen={playOnOpen}
                 modalOpen={open}
                 playSize={40}
                 posterSrc={card.image}
@@ -376,6 +380,7 @@ export function CasesAdDetailModal({ open, onClose, card, layout }: CasesAdDetai
               <CaseModalVideoBlock
                 className="h-[136px] w-[242px] shrink-0"
                 imageSizes="242px"
+                playOnOpen={playOnOpen}
                 modalOpen={open}
                 playSize={40}
                 posterSrc={card.image}

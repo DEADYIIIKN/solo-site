@@ -1,3 +1,4 @@
+import { startupRecovery } from "./startup-recovery";
 import type { Metadata } from "next";
 import localFont from "next/font/local";
 
@@ -9,6 +10,9 @@ import { SiteLoadOverlay } from "@/widgets/site-load";
 import { TgPopupHost } from "@/widgets/tg-popup";
 
 import { SiteMotionConfig } from "./motion-config-provider";
+
+import { ServiceStartupBoundary } from "./service-startup-boundary";
+import { serviceSummaries } from "./service-summaries";
 
 import "../globals.css";
 
@@ -120,11 +124,12 @@ export default async function SiteLayout({
   return (
     <html dir="ltr" lang="ru">
       <head>
+        <script dangerouslySetInnerHTML={{ __html: startupRecovery(settings.showServices ?? true) }} />
         <YandexMetrikaHead settings={settings} />
       </head>
       <body className={`${montserrat.variable} ${montserrat.className} page-shell`}>
         <SiteMotionConfig>
-          {children}
+          <ServiceStartupBoundary showServices={settings.showServices} services={serviceSummaries}>{children}</ServiceStartupBoundary>
           <noscript><style>{"#site-load-overlay { display: none }"}</style></noscript>
           <SiteLoadOverlay />
           <TgPopupHost />

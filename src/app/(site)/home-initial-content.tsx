@@ -1,7 +1,7 @@
 import { businessGoalsContent } from "@/widgets/business-goals/model/business-goals.data";
 import type { CasesAdCard, CasesVerticalCard } from "@/widgets/cases/model/cases.data";
 import { firstScreenContent } from "@/widgets/first-screen/model/first-screen.data";
-import { services1440Copy } from "@/widgets/services/model/services.data";
+import { HomeInitialServices } from "./home-initial-services";
 import { teamSectionContent } from "@/widgets/team/model/team.data";
 
 type HomeInitialContentProps = {
@@ -13,7 +13,6 @@ type HomeInitialContentProps = {
 
 export function HomeInitialContent({ adCards, verticalCards, showCases, showServices }: HomeInitialContentProps) {
   const hero = firstScreenContent;
-  const { vertical, commercial } = services1440Copy;
   const { lead, accent, tail } = teamSectionContent.headline;
 
   return (
@@ -62,25 +61,7 @@ export function HomeInitialContent({ adCards, verticalCards, showCases, showServ
           </div>
         </section>
       )}
-      {showServices && (
-        <section className="mx-auto max-w-[1160px] px-6 py-12" id="services-section">
-          <h2 className="text-2xl font-bold">услуги</h2>
-          <div className="mt-6 grid gap-6 sm:grid-cols-2">
-            <div>
-              <h3 className="font-bold">{vertical.titleItalic}{vertical.titleBold}</h3>
-              <p>{vertical.subtitle}</p>
-            </div>
-            <div>
-              <h3 className="font-bold">{commercial.titleItalic}{commercial.titleBoldLine1}{commercial.titleBoldLine2}</h3>
-              <p>{commercial.subtitle}</p>
-            </div>
-          </div>
-        </section>
-      )}
-      <nav aria-label="Страницы услуг" className="mx-auto flex max-w-[1160px] flex-wrap gap-6 px-6 pb-8 underline">
-        <a href="/services/vertical-video">Вертикальные видео</a>
-        <a href="/services/reklamnye-roliki">Рекламные ролики</a>
-      </nav>
+      {showServices && <HomeInitialServices />}
       <footer className="bg-[#0d0300] text-white" id="footer-section">
         <div className="mx-auto max-w-[1160px] px-6 py-10">
           <h2 className="text-2xl font-bold">контакты</h2>

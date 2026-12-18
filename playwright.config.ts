@@ -37,7 +37,7 @@ export default defineConfig({
   projects: [
     {
       name: "chromium-1440",
-      use: { ...devices["Desktop Chrome"], viewport: { width: 1440, height: 900 } },
+      use: { ...devices["Desktop Chrome"], ...(process.env.QA18_CHROME === "1" ? { channel: "chrome" } : {}), viewport: { width: 1440, height: 900 } },
     },
     {
       name: "webkit-1440",

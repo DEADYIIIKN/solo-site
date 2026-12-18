@@ -18,6 +18,7 @@ const MODAL_MS = 320;
 export type CasesVerticalDetailLayout = "1440" | "1024" | "768" | "480" | "360";
 
 type CasesVerticalDetailModalProps = {
+  playOnOpen?: boolean;
   open: boolean;
   onClose: () => void;
   card: CasesVerticalCard | null;
@@ -63,6 +64,7 @@ function modalTitle(card: CasesVerticalCard): string {
 }
 
 export function CasesVerticalDetailModal({
+  playOnOpen,
   open,
   onClose,
   card,
@@ -160,6 +162,7 @@ export function CasesVerticalDetailModal({
               <CaseModalVideoBlock
                 className="h-[510px] w-[290px] shrink-0"
                 imageSizes="290px"
+                playOnOpen={playOnOpen}
                 modalOpen={open}
                 playSize={playSize}
                 posterSrc={card.image}
@@ -185,6 +188,7 @@ export function CasesVerticalDetailModal({
               <CaseModalVideoBlock
                 className="h-[440px] w-[250px] shrink-0"
                 imageSizes="250px"
+                playOnOpen={playOnOpen}
                 modalOpen={open}
                 playSize={playSize}
                 posterSrc={card.image}
@@ -210,6 +214,7 @@ export function CasesVerticalDetailModal({
               <CaseModalVideoBlock
                 className="h-[324px] w-[184px] shrink-0"
                 imageSizes="184px"
+                playOnOpen={playOnOpen}
                 modalOpen={open}
                 playSize={40}
                 posterSrc={card.image}
@@ -235,6 +240,7 @@ export function CasesVerticalDetailModal({
               <CaseModalVideoBlock
                 className="h-[246px] w-[140px] shrink-0"
                 imageSizes="140px"
+                playOnOpen={playOnOpen}
                 modalOpen={open}
                 playSize={40}
                 posterSrc={card.image}
