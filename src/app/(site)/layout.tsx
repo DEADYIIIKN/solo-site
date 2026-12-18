@@ -1,3 +1,4 @@
+import { startupRecovery } from "./startup-recovery";
 import type { Metadata } from "next";
 import localFont from "next/font/local";
 
@@ -123,6 +124,7 @@ export default async function SiteLayout({
   return (
     <html dir="ltr" lang="ru">
       <head>
+        <script dangerouslySetInnerHTML={{ __html: startupRecovery(settings.showServices ?? true) }} />
         <YandexMetrikaHead settings={settings} />
       </head>
       <body className={`${montserrat.variable} ${montserrat.className} page-shell`}>

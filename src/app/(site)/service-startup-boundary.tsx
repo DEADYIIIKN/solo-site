@@ -1,7 +1,7 @@
 "use client";
 
 import { usePathname } from "next/navigation";
-import { Component, type ReactNode } from "react";
+import { Component, useEffect, type ReactNode } from "react";
 
 import { HomeInitialServices } from "./home-initial-services";
 import type { serviceSummaries } from "./service-summaries";
@@ -48,6 +48,7 @@ function ServiceSummary({ service }: { service: Services[keyof Services] }) {
 
 export function ServiceStartupBoundary({ children, services, showServices = true }: { showServices?: boolean; children: ReactNode; services: Services }) {
   const pathname = usePathname();
+  useEffect(() => { document.documentElement.dataset.siteReady = ""; }, []);
   // Never import the interactive service tree (including next/image) into this boundary.
   const service = pathname === "/services/vertical-video" || pathname === "/services/reklamnye-roliki"
     ? services?.[pathname]
