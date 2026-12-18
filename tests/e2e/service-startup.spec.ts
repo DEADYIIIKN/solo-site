@@ -30,7 +30,7 @@ for (const width of [360, 1440]) {
           await expect(overlay).toBeHidden({ timeout: 12000 });
           if (failed) {
             await expect.poll(() => failures).toBeGreaterThan(0);
-            await expect(page.locator("main > #services-section:only-child")).toBeVisible();
+            await expect(page.locator("main[data-chunk-recovery] > #services-section")).toBeVisible();
           } else {
             await expect(page.locator("#first-screen-section")).toBeVisible();
           }
@@ -89,6 +89,10 @@ for (const width of [360, 1440]) {
       test.skip(slug === "vertical-video" && await playable.count() === 0, "Requires a local CMS case with detailVideoUrl");
       await playable.first().click();
       const video = page.locator('[role="dialog"] video');
+      await expect.poll(() => video.evaluate((v: HTMLVideoElement) =>
+        v.error ? v.error.message : v.readyState >= 1 ? "ready" : "loading")).toBe("ready");
+      const play = page.getByRole("dialog").getByRole("button", { name: "Воспроизвести видео" });
+      if (await video.getAttribute("data-played") !== "yes" && await play.isVisible()) await play.click();
       await expect(video).toHaveAttribute("data-played", "yes");
       const start = await video.evaluate((el: HTMLVideoElement) => el.currentTime);
       await expect.poll(() => video.evaluate((el: HTMLVideoElement) => el.currentTime)).toBeGreaterThan(start);

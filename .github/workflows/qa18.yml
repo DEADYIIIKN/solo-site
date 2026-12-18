@@ -29,6 +29,7 @@ jobs:
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       - run: pnpm exec playwright install --with-deps chromium
+      - run: google-chrome --version
       - run: sudo apt-get update && sudo apt-get install -y ffmpeg
       - name: Create disposable media and database
         run: |
@@ -52,7 +53,7 @@ jobs:
           QA_SERVICE_CHUNK="$(node scripts/qa18/discover.cjs)"
           export QA_SERVICE_CHUNK
           echo "Selected $QA_SERVICE_CHUNK"
-          PLAYWRIGHT_JSON_OUTPUT_NAME=qa18-results.json pnpm exec playwright test tests/e2e/service-startup.spec.ts --project=chromium-1440 --retries=0 --reporter=json
+          QA18_CHROME=1 PLAYWRIGHT_JSON_OUTPUT_NAME=qa18-results.json pnpm exec playwright test tests/e2e/service-startup.spec.ts --project=chromium-1440 --trace=retain-on-failure --retries=0 --reporter=json
           node scripts/qa18/check-results.cjs
       - if: always()
         uses: actions/upload-artifact@v4

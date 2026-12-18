@@ -19,7 +19,7 @@ class ChunkBoundary extends Component<Props, { failed: boolean }> {
 
   render() {
     if (!this.state.failed) return this.props.children;
-    return <main className="app-main overflow-x-clip">{this.props.fallback}</main>;
+    return <main data-chunk-recovery="" className="app-main overflow-x-clip">{this.props.fallback}</main>;
   }
 }
 
