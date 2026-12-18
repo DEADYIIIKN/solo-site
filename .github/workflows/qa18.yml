@@ -1,7 +1,7 @@
 name: QA18 isolated services
 on:
   push:
-    branches: [ 'qa/solo-services-18' ]
+    branches: [ 'qa/solo-release-42' ]
 permissions:
   contents: read
 jobs:
